@@ -1,0 +1,323 @@
+{
+  "version": 1,
+  "author": "ColdWatch - Suivi de la chaine du froid",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-breadboard",
+      "id": "bb",
+      "top": 100,
+      "left": 280,
+      "attrs": {}
+    },
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 60,
+      "left": 20,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledGreen",
+      "top": 20,
+      "left": 580,
+      "attrs": {
+        "color": "green",
+        "label": "NORMAL"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rGreen",
+      "top": 70,
+      "left": 580,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledRed",
+      "top": 20,
+      "left": 660,
+      "attrs": {
+        "color": "red",
+        "label": "ALERTE"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rRed",
+      "top": 70,
+      "left": 660,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": 20,
+      "left": 740,
+      "attrs": {
+        "volume": "0.25"
+      }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": 380,
+      "left": 380,
+      "attrs": {
+        "temperature": "-4",
+        "humidity": "65"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "door",
+      "top": 380,
+      "left": 550,
+      "attrs": {
+        "value": "",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "title",
+      "top": -40,
+      "left": 350,
+      "attrs": {
+        "text": "COLDWATCH  |  SURVEILLANCE CHAÎNE DU FROID",
+        "color": "#38c5d8"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "ledsLabel",
+      "top": 95,
+      "left": 570,
+      "attrs": {
+        "text": "LEDs + 220Ω  |  VERT→GPIO18  ROUGE→GPIO19",
+        "color": "#16834f"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "buzzerLabel",
+      "top": 95,
+      "left": 730,
+      "attrs": {
+        "text": "BUZZER  |  GPIO26",
+        "color": "#24374b"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "dhtLabel",
+      "top": 450,
+      "left": 300,
+      "attrs": {
+        "text": "DHT22  |  GPIO4  |  VCC→3V3  GND→GND  DATA→GPIO4",
+        "color": "#24374b"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "doorLabel",
+      "top": 450,
+      "left": 520,
+      "attrs": {
+        "text": "CONTACT PORTE  |  GPIO27  |  gauche=fermée  droite=ouverte",
+        "color": "#24374b"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "blynkLabel",
+      "top": 490,
+      "left": 300,
+      "attrs": {
+        "text": "BLYNK  |  V0=temp  V1=porte  V2=état",
+        "color": "#167b95"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:3V3",
+      "bb:tp.1",
+      "red",
+      [
+        "h60",
+        "v20"
+      ]
+    ],
+    [
+      "esp:GND.1",
+      "bb:tn.1",
+      "#00bfff",
+      [
+        "h60",
+        "v20"
+      ]
+    ],
+    [
+      "bb:tp.21",
+      "bb:21t.a",
+      "red",
+      [
+        "v30"
+      ]
+    ],
+    [
+      "esp:18",
+      "bb:1t.d",
+      "limegreen",
+      [
+        "h220",
+        "v-20"
+      ]
+    ],
+    [
+      "rGreen:1",
+      "bb:1t.e",
+      "",
+      [
+        "$bb"
+      ]
+    ],
+    [
+      "rGreen:2",
+      "bb:7t.e",
+      "",
+      [
+        "$bb"
+      ]
+    ],
+    [
+      "ledGreen:A",
+      "bb:7t.d",
+      "",
+      [
+        "$bb"
+      ]
+    ],
+    [
+      "ledGreen:C",
+      "bb:tn.5",
+      "#00bfff",
+      [
+        "v-10"
+      ]
+    ],
+    [
+      "esp:19",
+      "bb:15t.d",
+      "red",
+      [
+        "h260",
+        "v-20"
+      ]
+    ],
+    [
+      "rRed:1",
+      "bb:15t.e",
+      "",
+      [
+        "$bb"
+      ]
+    ],
+    [
+      "rRed:2",
+      "bb:21t.e",
+      "",
+      [
+        "$bb"
+      ]
+    ],
+    [
+      "ledRed:A",
+      "bb:21t.d",
+      "",
+      [
+        "$bb"
+      ]
+    ],
+    [
+      "ledRed:C",
+      "bb:tn.15",
+      "#00bfff",
+      [
+        "v-10"
+      ]
+    ],
+    [
+      "esp:26",
+      "buzzer:2",
+      "orange",
+      [
+        "h200",
+        "v-50",
+        "h320"
+      ]
+    ],
+    [
+      "esp:GND.1",
+      "buzzer:1",
+      "#00bfff",
+      [
+        "h180",
+        "v20",
+        "h340"
+      ]
+    ],
+    [
+      "dht:VCC",
+      "bb:tp.25",
+      "red",
+      [
+        "v-10"
+      ]
+    ],
+    [
+      "dht:GND",
+      "bb:tn.25",
+      "#00bfff",
+      [
+        "v-10"
+      ]
+    ],
+    [
+      "dht:SDA",
+      "esp:4",
+      "green",
+      [
+        "h-60",
+        "v160",
+        "h-200"
+      ]
+    ],
+    [
+      "door:1",
+      "bb:tn.30",
+      "#00bfff",
+      [
+        "v-10"
+      ]
+    ],
+    [
+      "door:2",
+      "esp:27",
+      "blue",
+      [
+        "h-80",
+        "v160",
+        "h-220"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}
